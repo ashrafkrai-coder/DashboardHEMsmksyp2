@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard PK HEM - SMK Sultan Yahya Petra 2 (2027)</title>
+  <meta name="theme-color" content="#7f1d1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HEM SMKSYP2" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    #authScreen { background: radial-gradient(circle at 12% 12%, #fecaca 0, transparent 35%), linear-gradient(135deg,#450a0a,#7f1d1d 55%,#991b1b); }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; }
+      .print-header { display: flex !important; }
+    }
+    .print-header { display: none; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+  <style id="premium">
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root{--maroon:#6b1220;--deep:#2b070e;--gold:#d4a84b;--ink:#1c1a1d;--muted:#6f6a70;--line:#e7e3e1;--bg:#f6f5f4}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+    button,a,input,select{transition:background-color .15s,border-color .15s,box-shadow .15s}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    body input:not([type=file]):not([type=hidden]),body select{min-height:42px;border:1px solid var(--line);border-radius:10px;background:#fff}
+    body input:focus,body select:focus{outline:0;border-color:var(--maroon);box-shadow:0 0 0 3px rgba(107,18,32,.12)}
+    body button[type=submit]{background:var(--maroon);border-radius:10px;min-height:42px}
+    body button[type=submit]:hover{background:#85182a}
+
+    body #authScreen{background:linear-gradient(160deg,var(--maroon),var(--deep))}
+    #authScreen>div{border-radius:20px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+    #authScreen>div>div:first-child{background:var(--deep);border-bottom:3px solid var(--gold)}
+    #authScreen p.uppercase{text-transform:none;letter-spacing:0;font-size:13px}
+    #authScreen h1{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+
+    body #sidebar{width:18rem;background:var(--deep);box-shadow:none}
+    #sidebar>div{border-color:rgba(255,255,255,.08)}
+    #sidebar h1{white-space:normal}
+    #jkNavContainer button{font-size:12.5px;color:#e9d9dc;border-radius:8px;min-height:38px}
+    #jkNavContainer button:hover{background:rgba(255,255,255,.07)}
+    #sidebar nav button.bg-amber-400{background:rgba(212,168,75,.16);color:#f6dc9d;box-shadow:inset 3px 0 0 var(--gold)}
+    #sidebar nav>div.uppercase{text-transform:none;letter-spacing:0;font-size:12px;color:#b9959c}
+    @media(min-width:1024px){body #appShell>div.flex-1{margin-left:18rem}}
+
+    #appShell header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:none;border-color:var(--line)}
+    @media(min-width:640px){#appShell header{display:flex;align-items:center;gap:1.5rem}#appShell header>div:first-child{flex:1;min-width:0;width:auto}}
+    #pageTitle{font-weight:800;letter-spacing:-.02em;font-size:1.15rem}
+    #appShell main{width:100%;max-width:1320px;margin-inline:auto}
+    #appShell main .rounded-2xl{border-radius:16px;border-color:var(--line);box-shadow:0 1px 2px rgba(43,7,14,.04)}
+    #homeContent>div:first-child>div:first-child{background:linear-gradient(135deg,var(--maroon),var(--deep));border-top:3px solid var(--gold);box-shadow:0 14px 30px -16px rgba(43,7,14,.6)}
+    #homeContent .uppercase{text-transform:none;letter-spacing:0;font-size:13px}
+    #liveClock{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+    #statTotal,#statMale,#statFemale,#statPresent,#statAbsent{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+    #jkCards>*{padding:18px;gap:14px}
+    #jkCards>*:hover{border-color:var(--gold);box-shadow:0 12px 26px -16px rgba(43,7,14,.35)}
+    #jkCards i{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:#f7eeee;color:var(--maroon);font-size:16px}
+    #jkCards>*>div:nth-child(2){font-size:13px;line-height:1.5}
+    #jkCards .flex-wrap button{min-height:32px}
+    #view-module th{font-size:12px;background:#faf9f8}
+    #view-module td{padding-block:14px}
+    #moduleItemsBody button{padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+    #moduleItemsBody button:hover{background:var(--bg);text-decoration:none}
+    #editModal>div,#statsModal>div,#schoolSettingsModal>div,#previewModal>div{border-radius:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);max-height:90vh;overflow:auto}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    @media print{body #appShell>div.flex-1{margin-left:0}#appShell header{display:none}}
+    </style>
+
+<style id="ui-v2">
+/* UI 2.0: mobile-first refinements */
+:root{--v2-surface:#fff;--v2-bg:#f6f5f4;--v2-line:#e7e3e1;--v2-accent:#6b1220;--v2-gold:#d4a84b}
+body{background:var(--v2-bg)}
+#appShell main{padding-bottom:6rem}
+#appShell header{box-shadow:0 2px 12px rgba(43,7,14,.04)}
+#appShell main .rounded-2xl{border-radius:18px}
+#jkCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#jkCards>*{padding:12px;gap:8px;min-width:0;overflow-wrap:anywhere}
+#jkCards>*>div:nth-child(2){font-size:14px;line-height:1.4}
+#jkCards .flex-wrap button{min-height:44px;text-align:left;white-space:normal}
+#jkCards i{width:36px;height:36px}
+#homeContent .grid>div{min-width:0}
+#homeContent>div:first-child{gap:12px}
+#homeContent>div:first-child>div:first-child{padding:12px 16px;flex-direction:row;align-items:center;gap:12px}
+#homeContent>div:first-child>div:first-child>div:nth-child(2){margin-top:0}
+#liveClock{font-size:1.45rem}
+#mobileNav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:none;background:rgba(255,255,255,.97);border-top:1px solid var(--v2-line);padding:5px 8px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(43,7,14,.06);backdrop-filter:blur(12px)}
+#mobileNav .v2-nav-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#mobileNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:12px;color:#655b60;font-size:11px;font-weight:600}
+#mobileNav button i{font-size:18px}
+#mobileNav button[aria-current="page"]{background:#f8edf0;color:var(--v2-accent)}
+#appShell .v2-folder-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#v2FolderSearch{width:100%;padding:10px 12px;font-size:14px}
+#v2FolderSearchWrap{margin-bottom:12px}
+#v2FolderSearchWrap[hidden]{display:none}
+#sidebar h1{white-space:normal;overflow:visible}
+#jkNavContainer button{min-height:44px}
+#sidebar nav button[aria-expanded="true"]{background:rgba(255,255,255,.08)}
+#appShell main button:focus-visible,#mobileNav button:focus-visible{outline:2px solid var(--v2-gold);outline-offset:2px}
+@media(max-width:639px){
+ #mobileNav{display:block}
+ #appShell main{padding:12px 12px 6rem}
+ #appShell header{padding:10px 12px}
+ #homeContent>div:first-child>div:not(:first-child){padding:14px}
+ #homeContent>div:first-child>div:first-child{justify-content:space-between}
+ #homeContent>div:first-child>div:first-child>div:first-child{flex:1}
+ #homeContent>div:first-child>div:first-child>div:first-child i{display:none}
+ #homeContent>div:first-child>div:first-child>div:nth-child(2){text-align:right}
+ #homeContent .text-\[11px\]{font-size:12px}
+ #editModal>div,#statsModal>div,#schoolSettingsModal>div,#previewModal>div{border-radius:20px 20px 0 0;max-height:90dvh;width:100%;margin-top:auto}
+ #editModal,#statsModal,#schoolSettingsModal,#previewModal{align-items:flex-end}
+ #view-module table{font-size:13px}
+ #view-module td{padding:8px}
+}
+@media(min-width:640px){#jkCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){#appShell main{padding-bottom:2rem}#jkCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){#jkCards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{#mobileNav,#v2FolderSearchWrap,.v2-folder-tools{display:none!important}#appShell main{padding:0!important}}
+</style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <section id="authScreen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-red-950 text-white px-7 py-6 text-center">
+        <img src="./logo smksyp.jpg" alt="Logo SMK Sultan Yahya Petra 2" class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white p-1 object-contain shadow">
+        <p class="text-amber-300 text-xs font-semibold tracking-[.2em] uppercase">SMK Sultan Yahya Petra 2</p>
+        <h1 class="text-xl font-bold mt-1">Portal Pengurusan HEM</h1>
+        <p class="text-red-200 text-xs mt-1">Sesi Persekolahan 2027</p>
+      </div>
+      <div class="p-7">
+        <div class="grid grid-cols-2 bg-slate-100 rounded-xl p-1 mb-5 text-sm font-semibold">
+          <button id="loginTab" type="button" onclick="setAuthMode('login')" class="py-2 rounded-lg bg-white text-red-900 shadow">Log Masuk</button>
+          <button id="registerTab" type="button" onclick="setAuthMode('register')" class="py-2 rounded-lg text-slate-500">Daftar Akaun</button>
+        </div>
+        <form id="authForm" onsubmit="submitAuth(event)" class="space-y-4">
+          <div id="authNameWrap" class="hidden">
+            <label for="authName" class="block text-xs font-semibold text-slate-600 mb-1">Nama penuh</label>
+            <input id="authName" type="text" autocomplete="name" placeholder="Nama anda" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800">
+          </div>
+          <div>
+            <label for="authEmail" class="block text-xs font-semibold text-slate-600 mb-1">E-mel</label>
+            <input id="authEmail" type="email" required autocomplete="username" placeholder="nama@sekolah.edu.my" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800">
+          </div>
+          <div>
+            <label for="authPassword" class="block text-xs font-semibold text-slate-600 mb-1">Kata laluan</label>
+            <input id="authPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="Sekurang-kurangnya 8 aksara" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800">
+          </div>
+          <div id="authConfirmWrap" class="hidden">
+            <label for="authConfirm" class="block text-xs font-semibold text-slate-600 mb-1">Sahkan kata laluan</label>
+            <input id="authConfirm" type="password" minlength="8" autocomplete="new-password" placeholder="Taip semula kata laluan" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800">
+          </div>
+          <div id="authCodeWrap" class="hidden">
+            <label for="authCode" class="block text-xs font-semibold text-slate-600 mb-1">Kod pendaftaran sekolah</label>
+            <input id="authCode" type="text" autocomplete="off" placeholder="Minta daripada PK HEM" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-800">
+          </div>
+          <p id="authMessage" role="status" aria-live="polite" class="hidden text-xs rounded-lg px-3 py-2"></p>
+          <button id="authSubmit" type="submit" class="w-full bg-red-900 hover:bg-red-800 text-white font-semibold py-2.5 rounded-xl shadow transition">Log Masuk</button>
+        </form>
+        <p class="mt-5 text-[11px] leading-relaxed text-slate-400 text-center">Akaun disimpan dalam Google Sheets sekolah.</p>
+      </div>
+    </div>
+  </section>
+  <div id="appShell" class="hidden min-h-screen flex">
+    <nav id="mobileNav" aria-label="Navigasi mudah alih"><div class="v2-nav-inner">
+      <button type="button" id="v2Home" aria-current="page" onclick="showModule('dashboard')"><i class="fa-solid fa-house" aria-hidden="true"></i>Utama</button>
+      <button type="button" id="v2Folders" onclick="v2OpenFolders()"><i class="fa-solid fa-folder" aria-hidden="true"></i>Folder</button>
+      <button type="button" id="v2Search" onclick="v2FocusSearch()"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Cari</button>
+      <button type="button" onclick="openSchoolSettings()"><i class="fa-solid fa-gear" aria-hidden="true"></i>Tetapan</button>
+    </div></nav>
+    <div id="sidebarBackdrop" onclick="event.stopPropagation(); toggleSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-80 bg-red-950 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col shadow-xl">
+      <div class="p-4 border-b border-red-900 flex items-center gap-3">
+        <img id="schoolLogoSidebar" src="./logo smksyp.jpg" alt="Logo Sekolah"
+          onerror="this.onerror=null; this.src='./icon-192.png';"
+          class="w-12 h-12 rounded-xl object-cover bg-white p-0.5 shadow" />
+        <div class="min-w-0">
+          <h1 id="schoolNameSidebar" class="font-bold text-sm leading-tight truncate">SMK Sultan Yahya Petra 2</h1>
+          <p class="text-[11px] text-amber-300 font-medium">Pengurusan HEM • Sesi 2027</p>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden ml-auto text-red-200 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <nav class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
+        <button onclick="showModule('dashboard')" id="nav-dashboard"
+          class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left font-medium bg-amber-400 text-red-950 shadow-sm">
+          <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+          <span>Dashboard PK HEM</span>
+        </button>
+
+        <div class="pt-3 pb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-red-300">
+          20 Jawatankuasa HEM (2027)
+        </div>
+        <div id="jkNavContainer" class="space-y-1"></div>
+      </nav>
+
+      <div class="p-3 border-t border-red-900 space-y-2">
+        <button id="pwaInstallBtn" onclick="installPWA()"
+          class="hidden w-full items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2 px-3 rounded-lg transition">
+          <i class="fa-solid fa-download"></i>
+          <span>Pasang Aplikasi</span>
+        </button>
+        <button onclick="openSchoolSettings()"
+          class="w-full flex items-center justify-center gap-2 bg-red-900 hover:bg-red-800 text-white text-xs font-medium py-2 px-3 rounded-lg transition">
+          <i class="fa-solid fa-gear"></i>
+          <span>Tetapan Sekolah</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 lg:ml-80 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 lg:px-6 py-3 shadow-sm">
+        <div class="flex items-center gap-3 w-full">
+          <button onclick="toggleSidebar(true); event.stopPropagation()" class="lg:hidden text-slate-600 hover:text-red-900 p-1.5 rounded-lg hover:bg-slate-100">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+          <button id="backBtn" type="button" onclick="goBack()" aria-label="Kembali ke menu sebelum ini"
+            class="hidden shrink-0 bg-red-900 hover:bg-red-800 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+          </button>
+          <div class="min-w-0 flex-1">
+            <h2 id="pageTitle" class="text-base lg:text-lg font-bold text-slate-900 truncate">Dashboard PK HEM</h2>
+            <p id="pageSubtitle" class="text-xs text-slate-500 truncate">SMK Sultan Yahya Petra 2 • Sesi Persekolahan 2027</p>
+          </div>
+          <button onclick="logout()" aria-label="Log keluar" class="sm:hidden text-red-800 p-2"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+        <div class="hidden sm:flex items-center gap-3">
+          <div class="relative w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="globalSearch" type="text" oninput="handleSearch(this.value)"
+              placeholder="Cari bahan..." aria-label="Cari bahan"
+              class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800" />
+          </div>
+          <span id="syncStatus" role="status" aria-live="polite" class="hidden md:inline text-[10px] whitespace-nowrap"></span>
+          <div class="text-right leading-tight"><span id="signedInName" class="block text-xs font-semibold text-slate-700"></span><button onclick="logout()" class="text-[11px] text-red-800 hover:underline">Log keluar</button></div>
+        </div>
+        <!-- Telefon: carian lebar penuh di baris bawah header -->
+        <div class="sm:hidden flex items-center gap-2 pt-2 border-t border-slate-100">
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="globalSearchMobile" type="text" oninput="handleSearch(this.value)"
+              placeholder="Cari..."
+              class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800" />
+          </div>
+          <span id="syncStatusMobile" role="status" aria-live="polite" class="hidden text-[10px] whitespace-nowrap"></span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 lg:p-6 space-y-6">
+        <!-- Print Header -->
+        <div class="print-header items-center gap-4 border-b-2 border-red-900 pb-3 mb-4">
+          <img id="schoolLogoPrint" src="./logo smksyp.jpg" alt="Logo"
+            onerror="this.onerror=null; this.src='./icon-192.png';" class="w-14 h-14 object-contain" />
+          <div>
+            <h1 id="schoolNamePrint" class="text-lg font-bold text-slate-900">SMK Sultan Yahya Petra 2</h1>
+            <p class="text-xs text-slate-600">Sistem Pengurusan Hal Ehwal Murid (HEM) • 2027</p>
+          </div>
+        </div>
+
+        <!-- Dashboard PK HEM View -->
+        <section id="view-dashboard" class="space-y-6">
+          <div id="searchResults" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">Hasil Carian Semua Folder</h3>
+              <span id="searchCount" class="text-xs text-slate-500"></span>
+            </div>
+            <div id="searchList" class="divide-y divide-slate-100"></div>
+          </div>
+          <div id="homeContent" class="space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Today Date & 12-Hour Clock -->
+            <div class="bg-gradient-to-br from-red-900 to-red-950 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Tarikh • Masa Semasa</span>
+                <i class="fa-regular fa-clock text-amber-300 text-lg"></i>
+              </div>
+              <div class="mt-4">
+                <div id="liveClock" class="text-3xl font-bold tracking-tight">--:--:-- --</div>
+                <div id="liveDate" class="text-sm text-red-100 mt-1">Memuatkan tarikh...</div>
+              </div>
+            </div>
+
+            <!-- Statistik Murid -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-users text-red-800"></i> Statistik Murid
+                </h3>
+                <button onclick="openStatsModal()" class="text-xs font-semibold text-red-800 hover:underline no-print">
+                  Kemas Kini Statistik
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                  <div id="statTotal" class="text-xl font-bold text-slate-900">0</div>
+                  <div class="text-[11px] text-slate-500">Jumlah Murid</div>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-2.5 border border-blue-100">
+                  <div id="statMale" class="text-xl font-bold text-blue-700">0</div>
+                  <div class="text-[11px] text-blue-600">Lelaki</div>
+                </div>
+                <div class="bg-pink-50 rounded-xl p-2.5 border border-pink-100">
+                  <div id="statFemale" class="text-xl font-bold text-pink-700">0</div>
+                  <div class="text-[11px] text-pink-600">Perempuan</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Statistik Kehadiran -->
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                  <i class="fa-solid fa-clipboard-user text-emerald-700"></i> Kehadiran Murid
+                </h3>
+                <span id="statPercent" class="text-sm font-bold text-emerald-700">0%</span>
+              </div>
+              <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden mb-3">
+                <div id="statProgressBar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                <div class="bg-emerald-50 rounded-xl p-2 border border-emerald-100">
+                  <span id="statPresent" class="font-bold text-emerald-700 text-base">0</span>
+                  <div class="text-emerald-600">Hadir</div>
+                </div>
+                <div class="bg-amber-50 rounded-xl p-2 border border-amber-100">
+                  <span id="statAbsent" class="font-bold text-amber-700 text-base">0</span>
+                  <div class="text-amber-600">Tidak Hadir</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="no-print">
+            <div class="v2-folder-tools"><h3 class="text-base font-bold text-slate-800">Folder Jawatankuasa</h3><button type="button" class="text-sm font-semibold text-red-900" onclick="v2ToggleFolderSearch()">Cari folder</button></div>
+            <div id="v2FolderSearchWrap" hidden><label for="v2FolderSearch" class="sr-only">Cari nama folder</label><input id="v2FolderSearch" type="search" placeholder="Cari nama jawatankuasa…" oninput="v2FilterFolders()"><p id="v2FolderEmpty" class="hidden text-sm text-slate-500 mt-2">Tiada folder sepadan.</p></div>
+            <div id="jkCards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+          </div>
+          </div>
+        </section>
+
+        <!-- Committee Folder View -->
+        <section id="view-module" class="hidden space-y-5">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-folder-plus text-red-800"></i>
+              Tambah Bahan ke dalam Folder
+            </h3>
+            <form id="addMaterialForm" onsubmit="addModuleItem(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Tajuk Bahan *</label>
+                <input id="itemTitle" type="text" required placeholder="Contoh: Minit Mesyuarat Bil 1/2027"
+                  class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-600 mb-1">Jenis Bahan</label>
+                <select id="itemType" onchange="toggleMaterialInput()"
+                  class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800">
+                  <option value="pdf">PDF (Maks 5MB)</option>
+                  <option value="image">Imej (Maks 5MB)</option>
+                  <option value="link">Pautan (Google Drive / Web)</option>
+                </select>
+              </div>
+              <div id="fileInputWrap" class="md:col-span-2">
+                <label class="block text-xs font-medium text-slate-600 mb-1">Pilih Fail (Maksimum 5MB)</label>
+                <input id="itemFile" type="file" accept=".pdf,image/*"
+                  class="w-full text-xs border border-slate-300 rounded-lg p-2 bg-slate-50" />
+              </div>
+              <div id="linkInputWrap" class="hidden md:col-span-2">
+                <label class="block text-xs font-medium text-slate-600 mb-1">URL Pautan</label>
+                <input id="itemLink" type="url" placeholder="https://drive.google.com/..."
+                  class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800" />
+              </div>
+              <div class="md:col-span-2 flex items-center justify-between gap-3">
+                <input id="itemDesc" type="text" placeholder="Catatan ringkas (pilihan)"
+                  class="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800" />
+                <button type="submit" class="bg-red-900 hover:bg-red-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition">
+                  <i class="fa-solid fa-plus mr-1"></i> Simpan
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">Senarai Bahan dalam Folder</h3>
+              <span id="folderCount" class="text-xs text-slate-500 font-medium">0 bahan</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Tajuk</th>
+                    <th class="px-4 py-3 font-semibold">Jenis</th>
+                    <th class="px-4 py-3 font-semibold">Tarikh</th>
+                    <th class="px-4 py-3 font-semibold text-right">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="moduleItemsBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div id="emptyFolderState" class="hidden p-10 text-center text-slate-400 text-sm">
+              <i class="fa-regular fa-folder-open text-3xl mb-2 block"></i>
+              Belum ada bahan dalam folder ini
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Petunjuk menyimpan -->
+  <div id="busyOverlay" role="alert" aria-live="assertive" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4" style="z-index:60">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-6 text-center shadow-xl">
+      <i class="fa-solid fa-spinner fa-spin text-3xl text-red-900"></i>
+      <p id="busyTitle" class="mt-3 font-bold text-slate-900"></p>
+      <p id="busyDetail" class="mt-1 text-xs text-slate-500 break-all"></p>
+      <p id="busyTime" class="mt-2 text-xs font-semibold text-slate-700"></p>
+      <p class="mt-2 text-[11px] text-amber-700">Jangan tutup aplikasi sehingga selesai.</p>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl">
+      <h3 class="font-bold text-slate-900 mb-4">Edit Bahan</h3>
+      <form onsubmit="saveEdit(event)" class="space-y-3 text-sm">
+        <input id="editId" type="hidden" />
+        <div>
+          <label for="editTitle" class="text-xs text-slate-600">Tajuk *</label>
+          <input id="editTitle" type="text" required class="w-full mt-1 px-3 py-2 border rounded-lg" />
+        </div>
+        <div>
+          <label for="editDesc" class="text-xs text-slate-600">Catatan ringkas</label>
+          <input id="editDesc" type="text" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-xs rounded-lg border">Batal</button>
+          <button id="editSubmit" type="submit" class="px-4 py-2 text-xs rounded-lg bg-red-900 text-white font-semibold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Stats Modal -->
+  <div id="statsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-slate-900">Kemas Kini Statistik Murid & Kehadiran</h3>
+        <button onclick="closeModal('statsModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveStats(event)" class="space-y-3 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-600">Murid Lelaki</label>
+            <input id="inputMale" type="number" min="0" value="0" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-600">Murid Perempuan</label>
+            <input id="inputFemale" type="number" min="0" value="0" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-600">Hadir Hari Ini</label>
+            <input id="inputPresent" type="number" min="0" value="0" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-600">Tidak Hadir</label>
+            <input id="inputAbsent" type="number" min="0" value="0" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('statsModal')" class="px-4 py-2 text-xs rounded-lg border">Batal</button>
+          <button type="submit" class="px-4 py-2 text-xs rounded-lg bg-red-900 text-white font-semibold">Simpan Statistik</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- School Settings Modal -->
+  <div id="schoolSettingsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-slate-900">Tetapan Sekolah</h3>
+        <button onclick="closeModal('schoolSettingsModal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveSchoolSettings(event)" class="space-y-3 text-sm">
+        <div>
+          <label class="text-xs text-slate-600">Nama Sekolah</label>
+          <input id="inputSchoolName" type="text" value="SMK Sultan Yahya Petra 2" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+        </div>
+        <div>
+          <label class="text-xs text-slate-600">Muat Naik Logo Sekolah (Lalai: logo smksyp.jpg)</label>
+          <input id="inputSchoolLogo" type="file" accept="image/*" class="w-full mt-1 text-xs border rounded-lg p-2 bg-slate-50" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('schoolSettingsModal')" class="px-4 py-2 text-xs rounded-lg border">Tutup</button>
+          <button type="submit" class="px-4 py-2 text-xs rounded-lg bg-red-900 text-white font-semibold">Simpan Tetapan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 border-b flex items-center justify-between">
+        <h3 id="previewTitle" class="font-bold text-sm truncate">Pratonton Bahan</h3>
+        <button onclick="closeModal('previewModal')" class="text-slate-500 hover:text-slate-900"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="previewBody" class="p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-50"></div>
+    </div>
+  </div>
+
+  <script>
+// PWA Registration & Install Handler - Dashboard PK HEM SMKSYP2 (2027)
+(function () {
+  let deferredPrompt = null;
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker
+        .register('./sw.js')
+        .then((reg) => {
+          console.log('[PWA] Service Worker berjaya didaftarkan:', reg.scope);
+        })
+        .catch((err) => {
+          console.warn('[PWA] Gagal mendaftar Service Worker:', err);
+        });
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    const installBtn = document.getElementById('pwaInstallBtn');
+    if (installBtn) {
+      installBtn.classList.remove('hidden');
+      installBtn.classList.add('flex');
+    }
+  });
+
+  window.installPWA = async function () {
+    if (!deferredPrompt) {
+      alert('Untuk memasang aplikasi, buka menu pelayar (Chrome/Edge/Safari) dan pilih "Install App" atau "Add to Home Screen".');
+      return;
+    }
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    console.log('[PWA] Pilihan pemasangan pengguna:', outcome);
+    deferredPrompt = null;
+    const installBtn = document.getElementById('pwaInstallBtn');
+    if (installBtn) {
+      installBtn.classList.add('hidden');
+      installBtn.classList.remove('flex');
+    }
+  };
+
+  window.addEventListener('appinstalled', () => {
+    console.log('[PWA] Aplikasi berjaya dipasang.');
+    const installBtn = document.getElementById('pwaInstallBtn');
+    if (installBtn) {
+      installBtn.classList.add('hidden');
+      installBtn.classList.remove('flex');
+    }
+  });
+})();
+  </script>
+  <script>
+    const STORAGE_ITEMS_KEY = 'hem_smksyp2_items_2027';
+    const STORAGE_STATS_KEY = 'hem_smksyp2_stats_2027';
+    const STORAGE_SETTINGS_KEY = 'hem_smksyp2_settings_2027';
+    const MAX_BYTES = 5 * 1024 * 1024; // 5MB
+    const AUTH_SESSION_KEY = 'hem_smksyp2_session_2027';
+    const AUTH_API_URL = 'https://script.google.com/macros/s/AKfycbwGDaU66uveq4KJ2EFBKpmVxhkAg_2R7qaz1MxJGUpzrHs1pg4TBS95ZLbepPi461QZ/exec';
+
+    const JK_MENU_GROUPS = [
+      { id: 'jk-1', label: '1. Jawatankuasa Perancang Hal Ehwal Murid (HEM)', icon: 'fa-sitemap' },
+      {
+        id: 'jk-2',
+        label: '2. Jawatankuasa Pengurusan Disiplin Murid',
+        icon: 'fa-gavel',
+        children: [
+          { id: 'jk-2-1', label: 'Lembaga Disiplin' },
+          { id: 'jk-2-2', label: 'Badan Disiplin' },
+          { id: 'jk-2-3', label: 'Biro Pengawas' },
+          { id: 'jk-2-4', label: 'Biro Perhimpunan' },
+          { id: 'jk-2-5', label: 'Biro Ponteng Sifar' },
+          { id: 'jk-2-6', label: 'Biro Lalu Lintas Pelajar / Kenderaan Pelajar' }
+        ]
+      },
+      { id: 'jk-3', label: '3. Jawatankuasa Kebajikan / Takaful', icon: 'fa-hand-holding-heart' },
+      { id: 'jk-4', label: '4. Jawatankuasa KWAPM / eKasih / Bantuan Persekolahan', icon: 'fa-hands-holding-child' },
+      { id: 'jk-5', label: '5. Jawatankuasa Pendaftaran dan Pertukaran Pelajar', icon: 'fa-user-plus' },
+      { id: 'jk-6', label: '6. Jawatankuasa Asrama', icon: 'fa-bed' },
+      { id: 'jk-7', label: '7. Jawatankuasa Biasiswa', icon: 'fa-award' },
+      { id: 'jk-8', label: '8. Jawatankuasa Bimbingan dan Kaunseling', icon: 'fa-comments' },
+      { id: 'jk-9', label: '9. Jawatankuasa Skim Pinjaman Buku Teks (SPBT)', icon: 'fa-book' },
+      { id: 'jk-10', label: '10. Jawatankuasa PPDa / SLAD', icon: 'fa-shield-halved' },
+      { id: 'jk-11', label: '11. Jawatankuasa Kesihatan', icon: 'fa-heart-pulse' },
+      { id: 'jk-12', label: '12. Jawatankuasa i-Hadir', icon: 'fa-calendar-check' },
+      { id: 'jk-13', label: '13. Jawatankuasa Kesihatan, Kebersihan Sekolah & Keselamatan (3K)', icon: 'fa-leaf' },
+      { id: 'jk-14', label: '14. Jawatankuasa Kantin', icon: 'fa-utensils' },
+      { id: 'jk-15', label: '15. Jawatankuasa Penyelaras Tingkatan', icon: 'fa-layer-group' },
+      { id: 'jk-16', label: '16. Jawatankuasa Sekolah Selamat', icon: 'fa-shield' },
+      { id: 'jk-17', label: '17. Jawatankuasa Imarah Surau', icon: 'fa-mosque' },
+      { id: 'jk-18', label: '18. Jawatankuasa Dakwah & Kerohanian', icon: 'fa-star-and-crescent' },
+      { id: 'jk-19', label: '19. Jawatankuasa Pencegahan Jenayah', icon: 'fa-user-shield' },
+      { id: 'jk-20', label: '20. Jawatankuasa Induk Program Anjuran HEM', icon: 'fa-flag' }
+    ];
+
+    let activeModule = 'dashboard';
+    let searchTerm = '';
+    let authMode = 'login';
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      const registering = mode === 'register';
+      document.getElementById('authNameWrap').classList.toggle('hidden', !registering);
+      document.getElementById('authConfirmWrap').classList.toggle('hidden', !registering);
+      document.getElementById('authCodeWrap').classList.toggle('hidden', !registering);
+      document.getElementById('authName').required = registering;
+      document.getElementById('authConfirm').required = registering;
+      document.getElementById('authPassword').autocomplete = registering ? 'new-password' : 'current-password';
+      document.getElementById('authSubmit').textContent = registering ? 'Daftar Akaun' : 'Log Masuk';
+      document.getElementById('loginTab').className = registering
+        ? 'py-2 rounded-lg text-slate-500'
+        : 'py-2 rounded-lg bg-white text-red-900 shadow';
+      document.getElementById('registerTab').className = registering
+        ? 'py-2 rounded-lg bg-white text-red-900 shadow'
+        : 'py-2 rounded-lg text-slate-500';
+      showAuthMessage('');
+    }
+
+    function showAuthMessage(message, success) {
+      const el = document.getElementById('authMessage');
+      el.textContent = message;
+      el.className = message
+        ? `text-xs rounded-lg px-3 py-2 ${success ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`
+        : 'hidden text-xs rounded-lg px-3 py-2';
+    }
+
+    async function hashPassword(password, salt) {
+      if (!window.crypto || !crypto.subtle) throw new Error('secure_context');
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+      const digest = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode(salt), iterations: 210000, hash: 'SHA-256' }, key, 256);
+      return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function submitAuth(event) {
+      event.preventDefault();
+      const email = document.getElementById('authEmail').value.trim().toLowerCase();
+      const password = document.getElementById('authPassword').value;
+      const button = document.getElementById('authSubmit');
+      try {
+        if (!AUTH_API_URL) return showAuthMessage('Sambungan Google Sheets belum ditetapkan. Masukkan URL Web App Apps Script dalam AUTH_API_URL.');
+        if (!window.crypto || !crypto.subtle) throw new Error('secure_context');
+        button.disabled = true;
+        button.textContent = 'Sila tunggu...';
+        if (authMode === 'register') {
+          const name = document.getElementById('authName').value.trim();
+          const confirm = document.getElementById('authConfirm').value;
+          if (password.length < 8) return showAuthMessage('Kata laluan perlu sekurang-kurangnya 8 aksara.');
+          if (password !== confirm) return showAuthMessage('Pengesahan kata laluan tidak sepadan.');
+          const salt = crypto.getRandomValues(new Uint8Array(16)).reduce((s, b) => s + b.toString(16).padStart(2, '0'), '');
+          const result = await authRequest({ action: 'register', name, email, salt, kodDaftar: document.getElementById('authCode').value.trim(), passwordHash: await hashPassword(password, salt) });
+          if (!result.ok) return showAuthMessage(result.error || 'Pendaftaran gagal.');
+          showAuthMessage('Pendaftaran berjaya. Sila log masuk.', true);
+          document.getElementById('authForm').reset();
+          setAuthMode('login');
+          document.getElementById('authEmail').value = email;
+          showAuthMessage('Pendaftaran berjaya. Sila log masuk.', true);
+          return;
+        }
+        const saltResult = await authRequest({ action: 'getAuthSalt', email });
+        if (!saltResult.ok || !saltResult.salt) return showAuthMessage(saltResult.error || 'E-mel atau kata laluan tidak tepat.');
+        const result = await authRequest({ action: 'login', email, passwordHash: await hashPassword(password, saltResult.salt) });
+        if (!result.ok) return showAuthMessage(result.error || 'Log masuk gagal.');
+        const session = { ...result.user, token: result.token };
+        localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+        showDashboard(session);
+        loadCloudData();
+      } catch (error) {
+        if (error.message === 'secure_context') showAuthMessage('Log masuk memerlukan HTTPS atau localhost untuk perlindungan kata laluan.');
+        else showAuthMessage('Tidak dapat menghubungi Google Sheets. Semak URL Web App dan tetapan deployment Apps Script.');
+      } finally {
+        button.disabled = false;
+        button.textContent = authMode === 'register' ? 'Daftar Akaun' : 'Log Masuk';
+      }
+    }
+
+    async function authRequest(payload) {
+      const response = await fetch(AUTH_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: new URLSearchParams({ payload: JSON.stringify(payload) })
+      });
+      return response.json();
+    }
+
+    function showDashboard(user) {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('signedInName').textContent = user.name || user.email;
+    }
+
+    function logout(message) {
+      localStorage.removeItem(AUTH_SESSION_KEY);
+      localStorage.removeItem(STORAGE_ITEMS_KEY);
+      localStorage.removeItem(STORAGE_STATS_KEY);
+      document.querySelectorAll('#statsModal, #schoolSettingsModal, #previewModal, #editModal').forEach((m) => m.classList.add('hidden'));
+      showModule('dashboard');
+      document.getElementById('authForm').reset();
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('authScreen').classList.remove('hidden');
+      setAuthMode('login');
+      if (typeof message === 'string') showAuthMessage(message);
+    }
+
+    function isSessionExpired(result) {
+      return !!result && !result.ok && (result.sesiTamat || /sesi tidak sah/i.test(result.error || ''));
+    }
+
+    function restoreSession() {
+      try {
+        const session = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
+        if (session && session.token) showDashboard(session);
+      } catch { localStorage.removeItem(AUTH_SESSION_KEY); }
+    }
+
+    function getItems() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_ITEMS_KEY) || '[]'); } catch { return []; }
+    }
+    function saveItems(items) {
+      localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(items));
+    }
+
+    async function loadCloudData() {
+      if (!AUTH_API_URL) return;
+      const session = getSession();
+      if (!session || !session.token) return;
+      setSyncStatus('Sedang memuatkan…', 'loading');
+      try {
+        const [itemsResult, statsResult] = await Promise.all([
+          fetch(`${AUTH_API_URL}?action=getAll&token=${encodeURIComponent(session.token)}`).then((r) => r.json()),
+          fetch(`${AUTH_API_URL}?action=getStats&token=${encodeURIComponent(session.token)}`).then((r) => r.json())
+        ]);
+        if (isSessionExpired(itemsResult) || isSessionExpired(statsResult)) return logout('Sesi tamat. Sila log masuk semula.');
+        if (!itemsResult.ok || !statsResult.ok) throw new Error(itemsResult.error || statsResult.error);
+        if (getSession()?.token !== session.token) return;
+        if (itemsResult.ok && Array.isArray(itemsResult.items)) saveItems(itemsResult.items.map((item) => ({ ...item, desc: item.description || '' })));
+        if (statsResult.ok && statsResult.stats) {
+          const cloud = statsResult.stats;
+          localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify({
+            male: Number(cloud.maleStudents) || 0,
+            female: Number(cloud.femaleStudents) || 0,
+            present: Number(cloud.presentToday) || 0,
+            absent: Number(cloud.absentToday) || 0
+          }));
+        }
+        renderStats();
+        renderHome();
+        if (activeModule !== 'dashboard') renderModuleItems();
+        setSyncStatus('Terkini', 'success');
+      } catch (error) {
+        console.warn('Gagal memuat data Google Sheets:', error);
+        setSyncStatus('Gagal disegerakkan', 'error');
+      }
+    }
+
+    function setSyncStatus(message, state) {
+      const els = [document.getElementById('syncStatus'), document.getElementById('syncStatusMobile')];
+      els.forEach((el) => {
+        if (!el) return;
+        el.textContent = message;
+        el.className = `text-[10px] whitespace-nowrap ${state === 'success' ? 'text-emerald-700' : state === 'error' ? 'text-red-700' : 'text-slate-500'}`;
+        el.classList.remove('hidden');
+      });
+    }
+
+    async function cloudPost(payload) {
+      if (!AUTH_API_URL) throw new Error('URL Apps Script belum ditetapkan.');
+      const session = getSession();
+      if (!session || !session.token) throw new Error('Sesi tamat. Sila log masuk semula.');
+      const response = await fetch(AUTH_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: new URLSearchParams({ payload: JSON.stringify({ ...payload, token: session.token }) })
+      });
+      const result = await response.json();
+      if (isSessionExpired(result)) logout('Sesi tamat. Sila log masuk semula.');
+      if (!result.ok) throw new Error(result.error || 'Permintaan gagal.');
+      setSyncStatus('Terkini', 'success');
+      return result;
+    }
+
+    function getSession() {
+      try { return JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); } catch { return null; }
+    }
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_STATS_KEY) || '{"male":0,"female":0,"present":0,"absent":0}');
+      } catch {
+        return { male: 0, female: 0, present: 0, absent: 0 };
+      }
+    }
+
+    function renderStats() {
+      const s = getStats();
+      const total = (Number(s.male) || 0) + (Number(s.female) || 0);
+      const present = Number(s.present) || 0;
+      const absent = Number(s.absent) || 0;
+      const denom = total > 0 ? total : (present + absent);
+      const pct = denom > 0 ? ((present / denom) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statMale').textContent = s.male || 0;
+      document.getElementById('statFemale').textContent = s.female || 0;
+      document.getElementById('statPresent').textContent = present;
+      document.getElementById('statAbsent').textContent = absent;
+      document.getElementById('statPercent').textContent = pct + '%';
+      document.getElementById('statProgressBar').style.width = Math.min(100, Number(pct)) + '%';
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', {
+        hour: 'numeric',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+      const dateStr = now.toLocaleDateString('ms-MY', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('liveClock').textContent = timeStr;
+      document.getElementById('liveDate').textContent = dateStr;
+    }
+
+    function renderJkNav() {
+      const container = document.getElementById('jkNavContainer');
+      container.innerHTML = '';
+      JK_MENU_GROUPS.forEach((g) => {
+        if (g.children) {
+          const wrap = document.createElement('div');
+          const btn = document.createElement('button');
+          btn.className = 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-red-100 hover:bg-red-900 transition text-xs';
+          btn.innerHTML = `<i class="fa-solid ${g.icon} w-5 text-center shrink-0"></i><span class="flex-1 leading-snug">${g.label}</span><i class="fa-solid fa-chevron-down text-[10px]"></i>`;
+          const sub = document.createElement('div');
+          sub.className = 'pl-7 pr-1 py-1 space-y-1 hidden';
+          g.children.forEach((c) => {
+            const cb = document.createElement('button');
+            cb.id = 'nav-' + c.id;
+            cb.className = 'w-full text-left px-2.5 py-1.5 rounded-md text-xs text-red-200 hover:bg-red-900 hover:text-white transition';
+            cb.textContent = '• ' + c.label;
+          cb.onclick = () => showModule(c.id, `${g.label} — ${c.label}`);
+            sub.appendChild(cb);
+          });
+          sub.id = 'sub-' + g.id;
+          btn.setAttribute('aria-controls', sub.id);
+          btn.setAttribute('aria-expanded', 'false');
+          btn.onclick = () => {
+            const isOpen = !sub.classList.contains('hidden');
+            sub.classList.toggle('hidden', isOpen);
+            btn.setAttribute('aria-expanded', String(!isOpen));
+          };
+          wrap.appendChild(btn);
+          wrap.appendChild(sub);
+          container.appendChild(wrap);
+        } else {
+          const btn = document.createElement('button');
+          btn.id = 'nav-' + g.id;
+          btn.className = 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-left text-red-100 hover:bg-red-900 transition text-xs';
+          btn.innerHTML = `<i class="fa-solid ${g.icon} w-5 text-center shrink-0"></i><span class="leading-snug">${g.label}</span>`;
+          btn.onclick = () => showModule(g.id, g.label);
+          container.appendChild(btn);
+        }
+      });
+    }
+
+    // Setiap modul dimasukkan ke dalam sejarah supaya butang Kembali balik
+    // ke menu induk (contoh: Biro Disiplin → Jawatankuasa Disiplin → Laman Utama)
+    // dan bukan langsung ke Laman Utama.
+    function v2OpenFolders() {
+      showModule('dashboard');
+      document.getElementById('jkCards').scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('v2Home').removeAttribute('aria-current');
+      document.getElementById('v2Folders').setAttribute('aria-current','page');
+    }
+    function v2FocusSearch() {
+      const el = document.getElementById('globalSearchMobile');
+      if (el) { el.scrollIntoView({block:'center'}); el.focus(); }
+    }
+    function v2ToggleFolderSearch() {
+      const wrap = document.getElementById('v2FolderSearchWrap');
+      wrap.hidden = !wrap.hidden;
+      if (!wrap.hidden) document.getElementById('v2FolderSearch').focus();
+      else { document.getElementById('v2FolderSearch').value = ''; v2FilterFolders(); }
+    }
+    function v2FilterFolders() {
+      const q = document.getElementById('v2FolderSearch').value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll('#jkCards > [data-card]').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) count++;
+      });
+      document.getElementById('v2FolderEmpty').classList.toggle('hidden', count > 0);
+    }
+    function showModule(key, title) {
+      renderView(key, title);
+      if (key === 'dashboard') {
+        history.replaceState({ key: 'dashboard', title: 'Dashboard PK HEM' }, '');
+      } else {
+        history.pushState({ key, title: title || key }, '');
+      }
+    }
+
+    function goBack() {
+      if (history.length > 1) history.back();
+    }
+
+    window.addEventListener('popstate', (e) => {
+      renderView(e.state?.key || 'dashboard', e.state?.title);
+    });
+
+    function renderView(key, title) {
+      if (key !== activeModule) clearSearch();
+      activeModule = key;
+      const homeNav = document.getElementById('v2Home');
+      const folderNav = document.getElementById('v2Folders');
+      if (homeNav && folderNav) {
+        homeNav.removeAttribute('aria-current'); folderNav.removeAttribute('aria-current');
+        (key === 'dashboard' ? homeNav : folderNav).setAttribute('aria-current','page');
+      }
+      document.getElementById('backBtn').classList.toggle('hidden', key === 'dashboard');
+      window.scrollTo(0, 0);
+      toggleSidebar(false);
+      document.getElementById('view-dashboard').classList.toggle('hidden', key !== 'dashboard');
+      document.getElementById('view-module').classList.toggle('hidden', key === 'dashboard');
+      document.getElementById('pageTitle').textContent = key === 'dashboard' ? 'Dashboard PK HEM' : (title || key);
+
+      document.querySelectorAll('aside nav button').forEach((b) => {
+        b.classList.remove('bg-amber-400', 'text-red-950', 'font-semibold');
+      });
+      const activeBtn = document.getElementById('nav-' + key);
+      if (activeBtn) activeBtn.classList.add('bg-amber-400', 'text-red-950', 'font-semibold');
+
+      // Tandakan item submenu yang aktif dan buka menu induknya
+      if (key.startsWith('jk-2-')) {
+        document.getElementById('jkNavContainer').querySelectorAll('div').forEach((wrap) => {
+          const sub = wrap.querySelector(':scope > div');
+          const btn = wrap.querySelector(':scope > button');
+          if (sub && sub.querySelector('#nav-' + key)) {
+            sub.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+
+      if (key === 'dashboard') {
+        renderStats();
+        renderHome();
+      } else {
+        renderModuleItems();
+      }
+    }
+
+    function toggleMaterialInput() {
+      const type = document.getElementById('itemType').value;
+      document.getElementById('fileInputWrap').classList.toggle('hidden', type === 'link');
+      document.getElementById('linkInputWrap').classList.toggle('hidden', type !== 'link');
+    }
+
+    function addModuleItem(e) {
+      e.preventDefault();
+      const title = document.getElementById('itemTitle').value.trim();
+      const type = document.getElementById('itemType').value;
+      const desc = document.getElementById('itemDesc').value.trim();
+      if (!title) return alert('Sila masukkan tajuk bahan.');
+
+      const moduleKey = activeModule;
+      const button = e.target.querySelector('button[type="submit"]');
+      const saveRecord = async (url, fileName, fileSize) => {
+        button.disabled = true;
+        setSyncStatus('Sedang menyimpan…', 'loading');
+        showBusy(type === 'link' ? 'Menyimpan pautan…' : 'Sedang memuat naik…', type === 'link' ? title : `${fileName} (${(fileSize / 1048576).toFixed(1)} MB)`);
+        const item = {
+          id: Date.now().toString(),
+          moduleKey,
+          type,
+          title,
+          desc,
+          url,
+          fileName: fileName || '',
+          fileSize: fileSize || 0,
+          createdAt: new Date().toISOString()
+        };
+        try {
+          const res = await cloudPost({ action: 'addItem', item: { ...item, description: desc } });
+          const storedUrl = res && res.url ? res.url : item.url;
+          const stored = { ...item, url: storedUrl };
+          saveItems([stored, ...getItems()]);
+        } catch (err) {
+          setSyncStatus('Gagal disimpan', 'error');
+          hideBusy();
+          return alert(`Gagal menyimpan ke Google Sheets: ${err.message}`);
+        } finally {
+          button.disabled = false;
+          hideBusy();
+        }
+        document.getElementById('addMaterialForm').reset();
+        toggleMaterialInput();
+        renderModuleItems();
+      };
+
+      if (type === 'link') {
+        const url = document.getElementById('itemLink').value.trim();
+        if (!/^https?:\/\//i.test(url)) return alert('Sila masukkan URL pautan yang bermula dengan http:// atau https://');
+        saveRecord(url, 'Pautan Luaran', 0);
+      } else {
+        const fileInput = document.getElementById('itemFile');
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return alert('Sila pilih fail untuk dimuat naik.');
+        if (file.size > MAX_BYTES) return alert('Saiz fail melebihi had maksimum 5MB.');
+        const reader = new FileReader();
+        reader.onload = () => saveRecord(reader.result, file.name, file.size);
+        reader.readAsDataURL(file);
+      }
+    }
+
+    let busyTimer = null;
+    function showBusy(title, detail) {
+      const started = Date.now();
+      const tick = () => { document.getElementById('busyTime').textContent = `${Math.floor((Date.now() - started) / 1000)} saat`; };
+      document.getElementById('busyTitle').textContent = title;
+      document.getElementById('busyDetail').textContent = detail;
+      clearInterval(busyTimer);
+      tick();
+      busyTimer = setInterval(tick, 1000);
+      document.getElementById('busyOverlay').classList.remove('hidden');
+    }
+    function hideBusy() {
+      clearInterval(busyTimer);
+      document.getElementById('busyOverlay').classList.add('hidden');
+    }
+    window.addEventListener('beforeunload', (e) => {
+      if (!document.getElementById('busyOverlay').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    // 4: Edit tajuk dan catatan
+    function openEdit(id) {
+      const it = getItems().find((x) => String(x.id) === String(id));
+      if (!it) return;
+      document.getElementById('editId').value = it.id;
+      document.getElementById('editTitle').value = it.title || '';
+      document.getElementById('editDesc').value = it.desc || '';
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    async function saveEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('editTitle').value.trim();
+      const desc = document.getElementById('editDesc').value.trim();
+      if (!title) return alert('Sila masukkan tajuk bahan.');
+      const button = document.getElementById('editSubmit');
+      button.disabled = true;
+      button.textContent = 'Menyimpan…';
+      try {
+        await cloudPost({ action: 'editItem', id, title, description: desc });
+        saveItems(getItems().map((x) => String(x.id) === id ? { ...x, title, desc, description: desc } : x));
+        closeModal('editModal');
+        renderModuleItems();
+      } catch (error) {
+        alert(`Gagal mengemas kini: ${error.message}`);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Simpan';
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    }
+
+    function formatDate(value) {
+      const d = new Date(value);
+      return value && !isNaN(d) ? d.toLocaleDateString('ms-MY', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+    }
+
+    function renderModuleItems() {
+      const tbody = document.getElementById('moduleItemsBody');
+      const empty = document.getElementById('emptyFolderState');
+      const q = searchTerm.toLowerCase();
+      const items = getItems().filter((it) => {
+        if (it.moduleKey !== activeModule) return false;
+        if (!q) return true;
+        return (it.title || '').toLowerCase().includes(q) || (it.desc || '').toLowerCase().includes(q);
+      });
+
+      document.getElementById('folderCount').textContent = items.length + ' bahan';
+      tbody.innerHTML = '';
+      if (items.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      items.forEach((it) => {
+        const badge = it.type === 'pdf'
+          ? '<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-semibold">PDF</span>'
+          : it.type === 'image'
+            ? '<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 font-semibold">Imej</span>'
+            : '<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-semibold">Link</span>';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="px-4 py-3">
+            <div class="font-semibold text-slate-800">${escapeHtml(it.title)}</div>
+            ${it.desc ? `<div class="text-[11px] text-slate-500">${escapeHtml(it.desc)}</div>` : ''}
+          </td>
+          <td class="px-4 py-3">${badge}</td>
+          <td class="px-4 py-3 text-slate-500">${formatDate(it.createdAt)}</td>
+          <td class="px-4 py-3 text-right space-x-2">
+            <button data-action="open" class="text-blue-700 hover:underline font-medium">Buka</button>
+            <button data-action="edit" class="text-amber-700 hover:underline font-medium">Edit</button>
+            <button data-action="delete" class="text-red-700 hover:underline font-medium">Padam</button>
+          </td>
+        `;
+        tr.querySelector('[data-action="open"]').onclick = () => previewItem(it.id);
+        tr.querySelector('[data-action="edit"]').onclick = () => openEdit(it.id);
+        tr.querySelector('[data-action="delete"]').onclick = () => deleteItem(it.id);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function previewItem(id) {
+      const it = getItems().find((x) => String(x.id) === String(id));
+      if (!it || !/^https?:\/\//i.test(it.url)) return alert('Pautan bahan ini tidak sah.');
+      window.open(it.url, '_blank', 'noopener');
+    }
+
+    async function deleteItem(id) {
+      if (!confirm('Padam bahan ini daripada folder?')) return;
+      try { await cloudPost({ action: 'deleteItem', id }); }
+      catch (error) { return alert(`Gagal memadam dalam Google Sheets: ${error.message}`); }
+      saveItems(getItems().filter((x) => String(x.id) !== String(id)));
+      renderModuleItems();
+    }
+
+    function clearSearch() {
+      searchTerm = '';
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('globalSearchMobile').value = '';
+    }
+
+    function handleSearch(val) {
+      searchTerm = val || '';
+      if (activeModule === 'dashboard') renderHome();
+      else renderModuleItems();
+    }
+
+    function folderTitle(key) {
+      for (const g of JK_MENU_GROUPS) {
+        if (g.id === key) return g.label;
+        const child = (g.children || []).find((c) => c.id === key);
+        if (child) return `${g.label} — ${child.label}`;
+      }
+      return key;
+    }
+
+    function matches(item, q) {
+      return String(item.title || '').toLowerCase().includes(q) || String(item.desc || '').toLowerCase().includes(q);
+    }
+
+    function renderHome() {
+      const items = getItems();
+      const q = searchTerm.trim().toLowerCase();
+      document.getElementById('searchResults').classList.toggle('hidden', !q);
+      document.getElementById('homeContent').classList.toggle('hidden', !!q);
+      if (q) return renderSearchResults(items.filter((it) => matches(it, q)));
+
+      const cards = document.getElementById('jkCards');
+      cards.innerHTML = '';
+      const count = (key) => items.filter((it) => it.moduleKey === key).length;
+      JK_MENU_GROUPS.forEach((g) => {
+        const total = g.children ? g.children.reduce((n, c) => n + count(c.id), count(g.id)) : count(g.id);
+        const card = document.createElement(g.children ? 'div' : 'button');
+        card.dataset.card = g.id;
+        card.className = 'bg-white rounded-2xl p-4 border border-slate-200 shadow-sm text-left hover:border-red-800 transition flex flex-col gap-2';
+        card.innerHTML = `<div class="flex items-center justify-between"><i class="fa-solid ${g.icon} text-red-800 text-lg"></i><span data-count class="text-[11px] font-semibold text-slate-500">${total} bahan</span></div><div class="text-xs font-semibold text-slate-800 leading-snug">${g.label}</div>`;
+        if (g.children) {
+          const chips = document.createElement('div');
+          chips.className = 'flex flex-wrap gap-1.5';
+          g.children.forEach((c) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'text-[11px] px-2 py-1.5 rounded-lg bg-red-50 text-red-900 hover:bg-red-100';
+            chip.textContent = `${c.label} (${count(c.id)})`;
+            chip.onclick = () => showModule(c.id, folderTitle(c.id));
+            chips.appendChild(chip);
+          });
+          card.appendChild(chips);
+        } else {
+          card.type = 'button';
+          card.onclick = () => showModule(g.id, g.label);
+        }
+        cards.appendChild(card);
+      });
+      v2FilterFolders();
+    }
+
+    function renderSearchResults(found) {
+      const list = document.getElementById('searchList');
+      list.innerHTML = '';
+      document.getElementById('searchCount').textContent = found.length + ' bahan';
+      if (!found.length) list.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Tiada bahan yang sepadan</p>';
+      found.forEach((it) => {
+        const row = document.createElement('div');
+        row.className = 'p-4 flex items-center justify-between gap-3';
+        row.innerHTML = `<div class="min-w-0"><div class="text-xs font-semibold text-slate-800">${escapeHtml(it.title)}</div><div class="text-[11px] text-slate-500">${escapeHtml(folderTitle(it.moduleKey))}</div></div><div class="shrink-0 flex gap-3 text-xs font-medium"><button data-action="open" class="text-blue-700 hover:underline">Buka</button><button data-action="folder" class="text-red-800 hover:underline">Ke folder</button></div>`;
+        row.querySelector('[data-action="open"]').onclick = () => previewItem(it.id);
+        row.querySelector('[data-action="folder"]').onclick = () => showModule(it.moduleKey, folderTitle(it.moduleKey));
+        list.appendChild(row);
+      });
+    }
+
+    function openStatsModal() {
+      const s = getStats();
+      document.getElementById('inputMale').value = s.male || 0;
+      document.getElementById('inputFemale').value = s.female || 0;
+      document.getElementById('inputPresent').value = s.present || 0;
+      document.getElementById('inputAbsent').value = s.absent || 0;
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    async function saveStats(e) {
+      e.preventDefault();
+      const s = {
+        male: Number(document.getElementById('inputMale').value) || 0,
+        female: Number(document.getElementById('inputFemale').value) || 0,
+        present: Number(document.getElementById('inputPresent').value) || 0,
+        absent: Number(document.getElementById('inputAbsent').value) || 0
+      };
+      if (s.present + s.absent > s.male + s.female) return alert('Jumlah hadir dan tidak hadir melebihi jumlah murid.');
+      try {
+        await cloudPost({ action: 'updateStats', stats: {
+          totalStudents: s.male + s.female,
+          maleStudents: s.male,
+          femaleStudents: s.female,
+          presentToday: s.present,
+          absentToday: s.absent
+        } });
+      } catch (error) { return alert(`Gagal menyimpan statistik ke Google Sheets: ${error.message}`); }
+      localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(s));
+      renderStats();
+      closeModal('statsModal');
+    }
+
+    function applySchoolSettings() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || '{}');
+        if (s.name) {
+          document.getElementById('schoolNameSidebar').textContent = s.name;
+          document.getElementById('schoolNamePrint').textContent = s.name;
+          document.getElementById('inputSchoolName').value = s.name;
+        }
+        if (s.logo) {
+          document.getElementById('schoolLogoSidebar').src = s.logo;
+          document.getElementById('schoolLogoPrint').src = s.logo;
+        }
+      } catch {}
+    }
+
+    function openSchoolSettings() {
+      document.getElementById('schoolSettingsModal').classList.remove('hidden');
+    }
+
+    function saveSchoolSettings(e) {
+      e.preventDefault();
+      const name = document.getElementById('inputSchoolName').value.trim() || 'SMK Sultan Yahya Petra 2';
+      const fileInput = document.getElementById('inputSchoolLogo');
+      const file = fileInput.files && fileInput.files[0];
+      const existing = JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || '{}');
+
+      const finish = (logoData) => {
+        localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({ name, logo: logoData || existing.logo || '' }));
+        applySchoolSettings();
+        closeModal('schoolSettingsModal');
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => finish(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        finish();
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      sb.classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
+    }
+
+    function closeSidebar() {
+      toggleSidebar(false);
+    }
+
+    // Tutup side menu apabila klik di luar side menu (telefon / page luar)
+    document.addEventListener('click', (e) => {
+      const sb = document.getElementById('sidebar');
+      if (!sb) return;
+      if (sb.classList.contains('-translate-x-full')) return;
+      if (sb.contains(e.target)) return;
+      closeSidebar();
+    });
+
+    // Init
+    history.replaceState({ key: 'dashboard' }, '');
+    renderJkNav();
+    restoreSession();
+    applySchoolSettings();
+    renderStats();
+    renderHome();
+    if (getSession()) loadCloudData();
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
