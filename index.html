@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
@@ -73,6 +73,57 @@
     @media(prefers-reduced-motion:reduce){*{transition:none!important}}
     @media print{body #appShell>div.flex-1{margin-left:0}#appShell header{display:none}}
     </style>
+
+<style id="ui-v2">
+/* UI 2.0: mobile-first refinements */
+:root{--v2-surface:#fff;--v2-bg:#f6f5f4;--v2-line:#e7e3e1;--v2-accent:#6b1220;--v2-gold:#d4a84b}
+body{background:var(--v2-bg)}
+#appShell main{padding-bottom:6rem}
+#appShell header{box-shadow:0 2px 12px rgba(43,7,14,.04)}
+#appShell main .rounded-2xl{border-radius:18px}
+#jkCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#jkCards>*{padding:12px;gap:8px;min-width:0;overflow-wrap:anywhere}
+#jkCards>*>div:nth-child(2){font-size:14px;line-height:1.4}
+#jkCards .flex-wrap button{min-height:44px;text-align:left;white-space:normal}
+#jkCards i{width:36px;height:36px}
+#homeContent .grid>div{min-width:0}
+#homeContent>div:first-child{gap:12px}
+#homeContent>div:first-child>div:first-child{padding:12px 16px;flex-direction:row;align-items:center;gap:12px}
+#homeContent>div:first-child>div:first-child>div:nth-child(2){margin-top:0}
+#liveClock{font-size:1.45rem}
+#mobileNav{position:fixed;bottom:0;left:0;right:0;z-index:25;display:none;background:rgba(255,255,255,.97);border-top:1px solid var(--v2-line);padding:5px 8px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(43,7,14,.06);backdrop-filter:blur(12px)}
+#mobileNav .v2-nav-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#mobileNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;border-radius:12px;color:#655b60;font-size:11px;font-weight:600}
+#mobileNav button i{font-size:18px}
+#mobileNav button[aria-current="page"]{background:#f8edf0;color:var(--v2-accent)}
+#appShell .v2-folder-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#v2FolderSearch{width:100%;padding:10px 12px;font-size:14px}
+#v2FolderSearchWrap{margin-bottom:12px}
+#v2FolderSearchWrap[hidden]{display:none}
+#sidebar h1{white-space:normal;overflow:visible}
+#jkNavContainer button{min-height:44px}
+#sidebar nav button[aria-expanded="true"]{background:rgba(255,255,255,.08)}
+#appShell main button:focus-visible,#mobileNav button:focus-visible{outline:2px solid var(--v2-gold);outline-offset:2px}
+@media(max-width:639px){
+ #mobileNav{display:block}
+ #appShell main{padding:12px 12px 6rem}
+ #appShell header{padding:10px 12px}
+ #homeContent>div:first-child>div:not(:first-child){padding:14px}
+ #homeContent>div:first-child>div:first-child{justify-content:space-between}
+ #homeContent>div:first-child>div:first-child>div:first-child{flex:1}
+ #homeContent>div:first-child>div:first-child>div:first-child i{display:none}
+ #homeContent>div:first-child>div:first-child>div:nth-child(2){text-align:right}
+ #homeContent .text-\[11px\]{font-size:12px}
+ #editModal>div,#statsModal>div,#schoolSettingsModal>div,#previewModal>div{border-radius:20px 20px 0 0;max-height:90dvh;width:100%;margin-top:auto}
+ #editModal,#statsModal,#schoolSettingsModal,#previewModal{align-items:flex-end}
+ #view-module table{font-size:13px}
+ #view-module td{padding:8px}
+}
+@media(min-width:640px){#jkCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1024px){#appShell main{padding-bottom:2rem}#jkCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){#jkCards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{#mobileNav,#v2FolderSearchWrap,.v2-folder-tools{display:none!important}#appShell main{padding:0!important}}
+</style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased">
   <section id="authScreen" class="min-h-screen flex items-center justify-center p-4">
@@ -117,6 +168,12 @@
     </div>
   </section>
   <div id="appShell" class="hidden min-h-screen flex">
+    <nav id="mobileNav" aria-label="Navigasi mudah alih"><div class="v2-nav-inner">
+      <button type="button" id="v2Home" aria-current="page" onclick="showModule('dashboard')"><i class="fa-solid fa-house" aria-hidden="true"></i>Utama</button>
+      <button type="button" id="v2Folders" onclick="v2OpenFolders()"><i class="fa-solid fa-folder" aria-hidden="true"></i>Folder</button>
+      <button type="button" id="v2Search" onclick="v2FocusSearch()"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Cari</button>
+      <button type="button" onclick="openSchoolSettings()"><i class="fa-solid fa-gear" aria-hidden="true"></i>Tetapan</button>
+    </div></nav>
     <div id="sidebarBackdrop" onclick="event.stopPropagation(); toggleSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
 
     <!-- Sidebar -->
@@ -138,7 +195,7 @@
         <button onclick="showModule('dashboard')" id="nav-dashboard"
           class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left font-medium bg-amber-400 text-red-950 shadow-sm">
           <i class="fa-solid fa-chart-pie w-5 text-center"></i>
-          <span>0. Dashboard PK HEM</span>
+          <span>Dashboard PK HEM</span>
         </button>
 
         <div class="pt-3 pb-1 px-2 text-[10px] font-semibold uppercase tracking-wider text-red-300">
@@ -168,9 +225,9 @@
           <button onclick="toggleSidebar(true); event.stopPropagation()" class="lg:hidden text-slate-600 hover:text-red-900 p-1.5 rounded-lg hover:bg-slate-100">
             <i class="fa-solid fa-bars text-lg"></i>
           </button>
-          <button id="backBtn" type="button" onclick="showModule('dashboard')" aria-label="Kembali ke Laman Utama"
+          <button id="backBtn" type="button" onclick="goBack()" aria-label="Kembali ke menu sebelum ini"
             class="hidden shrink-0 bg-red-900 hover:bg-red-800 text-white text-xs font-semibold px-3 py-2 rounded-lg">
-            <i class="fa-solid fa-arrow-left mr-1"></i> Utama
+            <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
           </button>
           <div class="min-w-0 flex-1">
             <h2 id="pageTitle" class="text-base lg:text-lg font-bold text-slate-900 truncate">Dashboard PK HEM</h2>
@@ -285,7 +342,8 @@
           </div>
 
           <div class="no-print">
-            <h3 class="text-sm font-bold text-slate-800 mb-3">Folder Jawatankuasa</h3>
+            <div class="v2-folder-tools"><h3 class="text-base font-bold text-slate-800">Folder Jawatankuasa</h3><button type="button" class="text-sm font-semibold text-red-900" onclick="v2ToggleFolderSearch()">Cari folder</button></div>
+            <div id="v2FolderSearchWrap" hidden><label for="v2FolderSearch" class="sr-only">Cari nama folder</label><input id="v2FolderSearch" type="search" placeholder="Cari nama jawatankuasa…" oninput="v2FilterFolders()"><p id="v2FolderEmpty" class="hidden text-sm text-slate-500 mt-2">Tiada folder sepadan.</p></div>
             <div id="jkCards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
           </div>
           </div>
@@ -630,7 +688,7 @@
         const result = await authRequest({ action: 'login', email, passwordHash: await hashPassword(password, saltResult.salt) });
         if (!result.ok) return showAuthMessage(result.error || 'Log masuk gagal.');
         const session = { ...result.user, token: result.token };
-        sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
+        localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
         showDashboard(session);
         loadCloudData();
       } catch (error) {
@@ -658,7 +716,7 @@
     }
 
     function logout(message) {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      localStorage.removeItem(AUTH_SESSION_KEY);
       localStorage.removeItem(STORAGE_ITEMS_KEY);
       localStorage.removeItem(STORAGE_STATS_KEY);
       document.querySelectorAll('#statsModal, #schoolSettingsModal, #previewModal, #editModal').forEach((m) => m.classList.add('hidden'));
@@ -676,9 +734,9 @@
 
     function restoreSession() {
       try {
-        const session = JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || 'null');
+        const session = JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null');
         if (session && session.token) showDashboard(session);
-      } catch { sessionStorage.removeItem(AUTH_SESSION_KEY); }
+      } catch { localStorage.removeItem(AUTH_SESSION_KEY); }
     }
 
     function getItems() {
@@ -748,7 +806,7 @@
     }
 
     function getSession() {
-      try { return JSON.parse(sessionStorage.getItem(AUTH_SESSION_KEY) || 'null'); } catch { return null; }
+      try { return JSON.parse(localStorage.getItem(AUTH_SESSION_KEY) || 'null'); } catch { return null; }
     }
 
     function getStats() {
@@ -835,18 +893,46 @@
       });
     }
 
-    // Laman Utama sentiasa satu langkah di belakang mana-mana folder,
-    // supaya butang Back telefon kembali ke Laman Utama dan bukan menutup aplikasi.
+    // Setiap modul dimasukkan ke dalam sejarah supaya butang Kembali balik
+    // ke menu induk (contoh: Biro Disiplin → Jawatankuasa Disiplin → Laman Utama)
+    // dan bukan langsung ke Laman Utama.
+    function v2OpenFolders() {
+      showModule('dashboard');
+      document.getElementById('jkCards').scrollIntoView({behavior:'smooth',block:'start'});
+      document.getElementById('v2Home').removeAttribute('aria-current');
+      document.getElementById('v2Folders').setAttribute('aria-current','page');
+    }
+    function v2FocusSearch() {
+      const el = document.getElementById('globalSearchMobile');
+      if (el) { el.scrollIntoView({block:'center'}); el.focus(); }
+    }
+    function v2ToggleFolderSearch() {
+      const wrap = document.getElementById('v2FolderSearchWrap');
+      wrap.hidden = !wrap.hidden;
+      if (!wrap.hidden) document.getElementById('v2FolderSearch').focus();
+      else { document.getElementById('v2FolderSearch').value = ''; v2FilterFolders(); }
+    }
+    function v2FilterFolders() {
+      const q = document.getElementById('v2FolderSearch').value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll('#jkCards > [data-card]').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) count++;
+      });
+      document.getElementById('v2FolderEmpty').classList.toggle('hidden', count > 0);
+    }
     function showModule(key, title) {
-      const current = history.state?.key || 'dashboard';
       renderView(key, title);
       if (key === 'dashboard') {
-        if (current !== 'dashboard') history.back();
-      } else if (current === 'dashboard') {
-        history.pushState({ key, title }, '');
+        history.replaceState({ key: 'dashboard', title: 'Dashboard PK HEM' }, '');
       } else {
-        history.replaceState({ key, title }, '');
+        history.pushState({ key, title: title || key }, '');
       }
+    }
+
+    function goBack() {
+      if (history.length > 1) history.back();
     }
 
     window.addEventListener('popstate', (e) => {
@@ -856,6 +942,12 @@
     function renderView(key, title) {
       if (key !== activeModule) clearSearch();
       activeModule = key;
+      const homeNav = document.getElementById('v2Home');
+      const folderNav = document.getElementById('v2Folders');
+      if (homeNav && folderNav) {
+        homeNav.removeAttribute('aria-current'); folderNav.removeAttribute('aria-current');
+        (key === 'dashboard' ? homeNav : folderNav).setAttribute('aria-current','page');
+      }
       document.getElementById('backBtn').classList.toggle('hidden', key === 'dashboard');
       window.scrollTo(0, 0);
       toggleSidebar(false);
@@ -1130,6 +1222,7 @@
         }
         cards.appendChild(card);
       });
+      v2FilterFolders();
     }
 
     function renderSearchResults(found) {
