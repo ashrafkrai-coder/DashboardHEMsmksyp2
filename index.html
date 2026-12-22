@@ -68,6 +68,8 @@
     </div>
   </section>
   <div id="appShell" class="hidden min-h-screen flex">
+    <div id="sidebarBackdrop" onclick="event.stopPropagation(); toggleSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
+
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-80 bg-red-950 text-white transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col shadow-xl">
       <div class="p-4 border-b border-red-900 flex items-center gap-3">
@@ -112,10 +114,14 @@
 
     <!-- Main Content -->
     <div class="flex-1 lg:ml-80 flex flex-col min-w-0">
-      <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-4 lg:px-6 py-3 shadow-sm">
+      <header class="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 lg:px-6 py-3 shadow-sm">
         <div class="flex items-center gap-3 w-full">
           <button onclick="toggleSidebar(true); event.stopPropagation()" class="lg:hidden text-slate-600 hover:text-red-900 p-1.5 rounded-lg hover:bg-slate-100">
             <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+          <button id="backBtn" type="button" onclick="showModule('dashboard')" aria-label="Kembali ke Laman Utama"
+            class="hidden shrink-0 bg-red-900 hover:bg-red-800 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Utama
           </button>
           <div class="min-w-0 flex-1">
             <h2 id="pageTitle" class="text-base lg:text-lg font-bold text-slate-900 truncate">Dashboard PK HEM</h2>
@@ -127,7 +133,7 @@
           <div class="relative w-64">
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
             <input id="globalSearch" type="text" oninput="handleSearch(this.value)"
-              placeholder="Cari bahan..."
+              placeholder="Cari bahan..." aria-label="Cari bahan"
               class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-800" />
           </div>
           <span id="syncStatus" role="status" aria-live="polite" class="hidden md:inline text-[10px] whitespace-nowrap"></span>
@@ -158,6 +164,14 @@
 
         <!-- Dashboard PK HEM View -->
         <section id="view-dashboard" class="space-y-6">
+          <div id="searchResults" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-800">Hasil Carian Semua Folder</h3>
+              <span id="searchCount" class="text-xs text-slate-500"></span>
+            </div>
+            <div id="searchList" class="divide-y divide-slate-100"></div>
+          </div>
+          <div id="homeContent" class="space-y-6">
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <!-- Today Date & 12-Hour Clock -->
             <div class="bg-gradient-to-br from-red-900 to-red-950 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between">
@@ -221,6 +235,11 @@
             </div>
           </div>
 
+          <div class="no-print">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">Folder Jawatankuasa</h3>
+            <div id="jkCards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+          </div>
+          </div>
         </section>
 
         <!-- Committee Folder View -->
@@ -290,6 +309,39 @@
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <!-- Petunjuk menyimpan -->
+  <div id="busyOverlay" role="alert" aria-live="assertive" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4" style="z-index:60">
+    <div class="bg-white rounded-2xl w-full max-w-sm p-6 text-center shadow-xl">
+      <i class="fa-solid fa-spinner fa-spin text-3xl text-red-900"></i>
+      <p id="busyTitle" class="mt-3 font-bold text-slate-900"></p>
+      <p id="busyDetail" class="mt-1 text-xs text-slate-500 break-all"></p>
+      <p id="busyTime" class="mt-2 text-xs font-semibold text-slate-700"></p>
+      <p class="mt-2 text-[11px] text-amber-700">Jangan tutup aplikasi sehingga selesai.</p>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md p-5 shadow-xl">
+      <h3 class="font-bold text-slate-900 mb-4">Edit Bahan</h3>
+      <form onsubmit="saveEdit(event)" class="space-y-3 text-sm">
+        <input id="editId" type="hidden" />
+        <div>
+          <label for="editTitle" class="text-xs text-slate-600">Tajuk *</label>
+          <input id="editTitle" type="text" required class="w-full mt-1 px-3 py-2 border rounded-lg" />
+        </div>
+        <div>
+          <label for="editDesc" class="text-xs text-slate-600">Catatan ringkas</label>
+          <input id="editDesc" type="text" class="w-full mt-1 px-3 py-2 border rounded-lg" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('editModal')" class="px-4 py-2 text-xs rounded-lg border">Batal</button>
+          <button id="editSubmit" type="submit" class="px-4 py-2 text-xs rounded-lg bg-red-900 text-white font-semibold">Simpan</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -507,7 +559,7 @@
       sessionStorage.removeItem(AUTH_SESSION_KEY);
       localStorage.removeItem(STORAGE_ITEMS_KEY);
       localStorage.removeItem(STORAGE_STATS_KEY);
-      document.querySelectorAll('#statsModal, #schoolSettingsModal, #previewModal').forEach((m) => m.classList.add('hidden'));
+      document.querySelectorAll('#statsModal, #schoolSettingsModal, #previewModal, #editModal').forEach((m) => m.classList.add('hidden'));
       showModule('dashboard');
       document.getElementById('authForm').reset();
       document.getElementById('appShell').classList.add('hidden');
@@ -558,6 +610,7 @@
           }));
         }
         renderStats();
+        renderHome();
         if (activeModule !== 'dashboard') renderModuleItems();
         setSyncStatus('Terkini', 'success');
       } catch (error) {
@@ -680,8 +733,29 @@
       });
     }
 
+    // Laman Utama sentiasa satu langkah di belakang mana-mana folder,
+    // supaya butang Back telefon kembali ke Laman Utama dan bukan menutup aplikasi.
     function showModule(key, title) {
+      const current = history.state?.key || 'dashboard';
+      renderView(key, title);
+      if (key === 'dashboard') {
+        if (current !== 'dashboard') history.back();
+      } else if (current === 'dashboard') {
+        history.pushState({ key, title }, '');
+      } else {
+        history.replaceState({ key, title }, '');
+      }
+    }
+
+    window.addEventListener('popstate', (e) => {
+      renderView(e.state?.key || 'dashboard', e.state?.title);
+    });
+
+    function renderView(key, title) {
+      if (key !== activeModule) clearSearch();
       activeModule = key;
+      document.getElementById('backBtn').classList.toggle('hidden', key === 'dashboard');
+      window.scrollTo(0, 0);
       toggleSidebar(false);
       document.getElementById('view-dashboard').classList.toggle('hidden', key !== 'dashboard');
       document.getElementById('view-module').classList.toggle('hidden', key === 'dashboard');
@@ -707,6 +781,7 @@
 
       if (key === 'dashboard') {
         renderStats();
+        renderHome();
       } else {
         renderModuleItems();
       }
@@ -730,6 +805,7 @@
       const saveRecord = async (url, fileName, fileSize) => {
         button.disabled = true;
         setSyncStatus('Sedang menyimpan…', 'loading');
+        showBusy(type === 'link' ? 'Menyimpan pautan…' : 'Sedang memuat naik…', type === 'link' ? title : `${fileName} (${(fileSize / 1048576).toFixed(1)} MB)`);
         const item = {
           id: Date.now().toString(),
           moduleKey,
@@ -748,9 +824,11 @@
           saveItems([stored, ...getItems()]);
         } catch (err) {
           setSyncStatus('Gagal disimpan', 'error');
+          hideBusy();
           return alert(`Gagal menyimpan ke Google Sheets: ${err.message}`);
         } finally {
           button.disabled = false;
+          hideBusy();
         }
         document.getElementById('addMaterialForm').reset();
         toggleMaterialInput();
@@ -769,6 +847,57 @@
         const reader = new FileReader();
         reader.onload = () => saveRecord(reader.result, file.name, file.size);
         reader.readAsDataURL(file);
+      }
+    }
+
+    let busyTimer = null;
+    function showBusy(title, detail) {
+      const started = Date.now();
+      const tick = () => { document.getElementById('busyTime').textContent = `${Math.floor((Date.now() - started) / 1000)} saat`; };
+      document.getElementById('busyTitle').textContent = title;
+      document.getElementById('busyDetail').textContent = detail;
+      clearInterval(busyTimer);
+      tick();
+      busyTimer = setInterval(tick, 1000);
+      document.getElementById('busyOverlay').classList.remove('hidden');
+    }
+    function hideBusy() {
+      clearInterval(busyTimer);
+      document.getElementById('busyOverlay').classList.add('hidden');
+    }
+    window.addEventListener('beforeunload', (e) => {
+      if (!document.getElementById('busyOverlay').classList.contains('hidden')) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    // 4: Edit tajuk dan catatan
+    function openEdit(id) {
+      const it = getItems().find((x) => String(x.id) === String(id));
+      if (!it) return;
+      document.getElementById('editId').value = it.id;
+      document.getElementById('editTitle').value = it.title || '';
+      document.getElementById('editDesc').value = it.desc || '';
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    async function saveEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const title = document.getElementById('editTitle').value.trim();
+      const desc = document.getElementById('editDesc').value.trim();
+      if (!title) return alert('Sila masukkan tajuk bahan.');
+      const button = document.getElementById('editSubmit');
+      button.disabled = true;
+      button.textContent = 'Menyimpan…';
+      try {
+        await cloudPost({ action: 'editItem', id, title, description: desc });
+        saveItems(getItems().map((x) => String(x.id) === id ? { ...x, title, desc, description: desc } : x));
+        closeModal('editModal');
+        renderModuleItems();
+      } catch (error) {
+        alert(`Gagal mengemas kini: ${error.message}`);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Simpan';
       }
     }
 
@@ -815,10 +944,12 @@
           <td class="px-4 py-3 text-slate-500">${formatDate(it.createdAt)}</td>
           <td class="px-4 py-3 text-right space-x-2">
             <button data-action="open" class="text-blue-700 hover:underline font-medium">Buka</button>
+            <button data-action="edit" class="text-amber-700 hover:underline font-medium">Edit</button>
             <button data-action="delete" class="text-red-700 hover:underline font-medium">Padam</button>
           </td>
         `;
         tr.querySelector('[data-action="open"]').onclick = () => previewItem(it.id);
+        tr.querySelector('[data-action="edit"]').onclick = () => openEdit(it.id);
         tr.querySelector('[data-action="delete"]').onclick = () => deleteItem(it.id);
         tbody.appendChild(tr);
       });
@@ -838,9 +969,80 @@
       renderModuleItems();
     }
 
+    function clearSearch() {
+      searchTerm = '';
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('globalSearchMobile').value = '';
+    }
+
     function handleSearch(val) {
       searchTerm = val || '';
-      if (activeModule !== 'dashboard') renderModuleItems();
+      if (activeModule === 'dashboard') renderHome();
+      else renderModuleItems();
+    }
+
+    function folderTitle(key) {
+      for (const g of JK_MENU_GROUPS) {
+        if (g.id === key) return g.label;
+        const child = (g.children || []).find((c) => c.id === key);
+        if (child) return `${g.label} — ${child.label}`;
+      }
+      return key;
+    }
+
+    function matches(item, q) {
+      return String(item.title || '').toLowerCase().includes(q) || String(item.desc || '').toLowerCase().includes(q);
+    }
+
+    function renderHome() {
+      const items = getItems();
+      const q = searchTerm.trim().toLowerCase();
+      document.getElementById('searchResults').classList.toggle('hidden', !q);
+      document.getElementById('homeContent').classList.toggle('hidden', !!q);
+      if (q) return renderSearchResults(items.filter((it) => matches(it, q)));
+
+      const cards = document.getElementById('jkCards');
+      cards.innerHTML = '';
+      const count = (key) => items.filter((it) => it.moduleKey === key).length;
+      JK_MENU_GROUPS.forEach((g) => {
+        const total = g.children ? g.children.reduce((n, c) => n + count(c.id), count(g.id)) : count(g.id);
+        const card = document.createElement(g.children ? 'div' : 'button');
+        card.dataset.card = g.id;
+        card.className = 'bg-white rounded-2xl p-4 border border-slate-200 shadow-sm text-left hover:border-red-800 transition flex flex-col gap-2';
+        card.innerHTML = `<div class="flex items-center justify-between"><i class="fa-solid ${g.icon} text-red-800 text-lg"></i><span data-count class="text-[11px] font-semibold text-slate-500">${total} bahan</span></div><div class="text-xs font-semibold text-slate-800 leading-snug">${g.label}</div>`;
+        if (g.children) {
+          const chips = document.createElement('div');
+          chips.className = 'flex flex-wrap gap-1.5';
+          g.children.forEach((c) => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'text-[11px] px-2 py-1.5 rounded-lg bg-red-50 text-red-900 hover:bg-red-100';
+            chip.textContent = `${c.label} (${count(c.id)})`;
+            chip.onclick = () => showModule(c.id, folderTitle(c.id));
+            chips.appendChild(chip);
+          });
+          card.appendChild(chips);
+        } else {
+          card.type = 'button';
+          card.onclick = () => showModule(g.id, g.label);
+        }
+        cards.appendChild(card);
+      });
+    }
+
+    function renderSearchResults(found) {
+      const list = document.getElementById('searchList');
+      list.innerHTML = '';
+      document.getElementById('searchCount').textContent = found.length + ' bahan';
+      if (!found.length) list.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Tiada bahan yang sepadan</p>';
+      found.forEach((it) => {
+        const row = document.createElement('div');
+        row.className = 'p-4 flex items-center justify-between gap-3';
+        row.innerHTML = `<div class="min-w-0"><div class="text-xs font-semibold text-slate-800">${escapeHtml(it.title)}</div><div class="text-[11px] text-slate-500">${escapeHtml(folderTitle(it.moduleKey))}</div></div><div class="shrink-0 flex gap-3 text-xs font-medium"><button data-action="open" class="text-blue-700 hover:underline">Buka</button><button data-action="folder" class="text-red-800 hover:underline">Ke folder</button></div>`;
+        row.querySelector('[data-action="open"]').onclick = () => previewItem(it.id);
+        row.querySelector('[data-action="folder"]').onclick = () => showModule(it.moduleKey, folderTitle(it.moduleKey));
+        list.appendChild(row);
+      });
     }
 
     function openStatsModal() {
@@ -922,11 +1124,11 @@
     function toggleSidebar(open) {
       const sb = document.getElementById('sidebar');
       sb.classList.toggle('-translate-x-full', !open);
+      document.getElementById('sidebarBackdrop').classList.toggle('hidden', !open);
     }
 
     function closeSidebar() {
-      const sb = document.getElementById('sidebar');
-      if (sb) sb.classList.add('-translate-x-full');
+      toggleSidebar(false);
     }
 
     // Tutup side menu apabila klik di luar side menu (telefon / page luar)
@@ -939,10 +1141,12 @@
     });
 
     // Init
+    history.replaceState({ key: 'dashboard' }, '');
     renderJkNav();
     restoreSession();
     applySchoolSettings();
     renderStats();
+    renderHome();
     if (getSession()) loadCloudData();
     updateClock();
     setInterval(updateClock, 1000);
