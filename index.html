@@ -123,6 +123,60 @@ body{background:var(--v2-bg)}
 @media(min-width:1024px){#appShell main{padding-bottom:2rem}#jkCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1280px){#jkCards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{#mobileNav,#v2FolderSearchWrap,.v2-folder-tools{display:none!important}#appShell main{padding:0!important}}
+
+/* Fix teks nama sekolah dan sesi yang terpotong pada paparan telefon */
+#sidebar > div:first-child{
+  align-items:flex-start;
+}
+#sidebar > div:first-child > img{
+  flex:0 0 auto;
+}
+#sidebar > div:first-child > div{
+  flex:1 1 auto;
+  min-width:0;
+}
+#schoolNameSidebar{
+  display:block;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  overflow-wrap:normal;
+  word-break:normal;
+  text-wrap:balance;
+  line-height:1.3;
+}
+#sidebar > div:first-child p{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+  overflow-wrap:break-word;
+  line-height:1.45;
+  margin-top:3px;
+}
+#pageSubtitle{
+  display:block;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  overflow-wrap:break-word;
+  line-height:1.4;
+  max-width:100%;
+}
+@media(max-width:639px){
+  #appShell header > div:first-child{
+    min-width:0;
+  }
+  #appShell header > div:first-child > div{
+    min-width:0;
+  }
+  #pageSubtitle{
+    font-size:11px;
+  }
+  #sidebar{
+    width:min(20rem, 88vw) !important;
+  }
+}
+
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased">
@@ -132,7 +186,7 @@ body{background:var(--v2-bg)}
         <img src="./logo smksyp.jpg" alt="Logo SMK Sultan Yahya Petra 2" class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white p-1 object-contain shadow">
         <p class="text-amber-300 text-xs font-semibold tracking-[.2em] uppercase">SMK Sultan Yahya Petra 2</p>
         <h1 class="text-xl font-bold mt-1">Portal Pengurusan HEM</h1>
-        <p class="text-red-200 text-xs mt-1">Sesi Persekolahan 2027</p>
+        <p class="text-red-200 text-xs mt-1">Tahun 2027</p>
       </div>
       <div class="p-7">
         <div class="grid grid-cols-2 bg-slate-100 rounded-xl p-1 mb-5 text-sm font-semibold">
@@ -183,8 +237,8 @@ body{background:var(--v2-bg)}
           onerror="this.onerror=null; this.src='./icon-192.png';"
           class="w-12 h-12 rounded-xl object-cover bg-white p-0.5 shadow" />
         <div class="min-w-0">
-          <h1 id="schoolNameSidebar" class="font-bold text-sm leading-tight truncate">SMK Sultan Yahya Petra 2</h1>
-          <p class="text-[11px] text-amber-300 font-medium">Pengurusan HEM • Sesi 2027</p>
+          <h1 id="schoolNameSidebar" class="font-bold text-sm leading-tight">SMK Sultan Yahya Petra 2</h1>
+          <p class="text-[11px] text-amber-300 font-medium">Pengurusan HEM • Tahun 2027</p>
         </div>
         <button onclick="toggleSidebar(false)" class="lg:hidden ml-auto text-red-200 hover:text-white p-1">
           <i class="fa-solid fa-xmark text-lg"></i>
@@ -231,7 +285,7 @@ body{background:var(--v2-bg)}
           </button>
           <div class="min-w-0 flex-1">
             <h2 id="pageTitle" class="text-base lg:text-lg font-bold text-slate-900 truncate">Dashboard PK HEM</h2>
-            <p id="pageSubtitle" class="text-xs text-slate-500 truncate">SMK Sultan Yahya Petra 2 • Sesi Persekolahan 2027</p>
+            <p id="pageSubtitle" class="text-xs text-slate-500">SMK Sultan Yahya Petra 2 • Tahun 2027</p>
           </div>
           <button onclick="logout()" aria-label="Log keluar" class="sm:hidden text-red-800 p-2"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
         </div>
