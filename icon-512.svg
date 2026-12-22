@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#7f1d1d"/>
+  <path d="M256 58 L422 122 V266 C422 368 348 438 256 468 C164 438 90 368 90 266 V122 Z" fill="#fef08a" stroke="#991b1b" stroke-width="14"/>
+  <path d="M256 90 L390 144 V262 C390 346 328 404 256 432 C184 404 122 346 122 262 V144 Z" fill="#dc2626"/>
+  <rect x="176" y="192" width="160" height="118" rx="10" fill="#ffffff"/>
+  <line x1="256" y1="192" x2="256" y2="310" stroke="#7f1d1d" stroke-width="8"/>
+  <text x="256" y="384" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#fef08a" text-anchor="middle">SMKSYP2</text>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "name": "Dashboard Pengurusan HEM - SMK Sultan Yahya Petra 2",
+  "short_name": "HEM SMKSYP2",
+  "description": "PWA Dashboard PK HEM dan Pengurusan Dokumen 20 Jawatankuasa HEM (Sesi 2027) - SMK Sultan Yahya Petra 2, Kuala Krai, Kelantan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#7f1d1d",
+  "lang": "ms",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

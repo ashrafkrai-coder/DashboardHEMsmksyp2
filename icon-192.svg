@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <rect width="192" height="192" rx="36" fill="#7f1d1d"/>
+  <path d="M96 22 L158 46 V100 C158 138 130 164 96 176 C62 164 34 138 34 100 V46 Z" fill="#fef08a" stroke="#991b1b" stroke-width="5"/>
+  <path d="M96 34 L146 54 V98 C146 130 123 152 96 162 C69 152 46 130 46 98 V54 Z" fill="#dc2626"/>
+  <rect x="66" y="72" width="60" height="44" rx="4" fill="#ffffff"/>
+  <line x1="96" y1="72" x2="96" y2="116" stroke="#7f1d1d" stroke-width="3"/>
+  <text x="96" y="144" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#fef08a" text-anchor="middle">HEM</text>
+</svg>
